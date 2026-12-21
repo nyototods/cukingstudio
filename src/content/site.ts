@@ -7,7 +7,12 @@ export const site = {
     "One day this becomes Cuking Studio. For now, it's me and a cat who looks disappointed in everyone.",
   ],
   email: "adiyatmaneo@gmail.com",
-  handle: "@nyuudesigns",
-  instagram: "https://www.instagram.com/nyuudesigns",
-  threads: "https://www.threads.com/@nyuudesigns",
+  /** Set to false when fully booked; the freelance line and button disappear. */
+  openForWork: true,
+  fastwork: "https://fastwork.id/byob/DBngJo3Y7U?openExternalBrowser=1&source=byob",
+  socials: [
+    { name: "Instagram", url: "https://www.instagram.com/nyuudesigns" },
+    { name: "Behance", url: "https://www.behance.net/nyoktod" },
+    { name: "Medium", url: "https://medium.com/@nyototod" },
+  ],
 };

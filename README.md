@@ -14,6 +14,7 @@ npm run build && npm run e2e   # browser tests
 | I want to | Do this |
 |---|---|
 | Edit bio, email or socials | `src/content/site.ts` |
+| Hide the freelance button when fully booked | `openForWork: false` in `src/content/site.ts` |
 | Edit a project's text, year, role or credits | `src/content/projects.ts` |
 | Swap a design export | Replace the file in `projectWebApp/`, then `npm run images -- tonera` |
 | Add a project | Add it to `PROJECTS` in `scripts/images.mjs`, run `npm run images -- slug`, then add it to `projects.ts` |

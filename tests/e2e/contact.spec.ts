@@ -4,8 +4,18 @@ import { site } from "../../src/content/site";
 test("bio and social links", async ({ page }) => {
   await page.goto("/");
   for (const line of site.bio) await expect(page.getByText(line)).toBeAttached();
-  await expect(page.locator('a[href="https://www.instagram.com/nyuudesigns"]')).toBeAttached();
-  await expect(page.locator('a[href="https://www.threads.com/@nyuudesigns"]')).toBeAttached();
+  const contact = page.locator("#contact");
+  await expect(contact.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/nyuudesigns");
+  await expect(contact.getByRole("link", { name: "Behance" })).toHaveAttribute("href", "https://www.behance.net/nyoktod");
+  await expect(contact.getByRole("link", { name: "Medium" })).toHaveAttribute("href", "https://medium.com/@nyototod");
+  await expect(contact.getByRole("link", { name: "Threads" })).toHaveCount(0);
+});
+
+test("the Fastwork button is there and not covered by the cat", async ({ page }) => {
+  await page.goto("/");
+  const hire = page.getByRole("link", { name: "Hire me on Fastwork" });
+  await expect(hire).toHaveAttribute("href", /^https:\/\/fastwork\.id\/byob\/DBngJo3Y7U/);
+  await hire.click({ trial: true });
 });
 
 test("copying the email wakes the cat", async ({ page, context }) => {

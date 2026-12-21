@@ -6,7 +6,10 @@
 .contact .copy { background: var(--peach); color: var(--ink); }
 .contact .copy:hover { background: var(--ivory); }
 .status { min-height: 1.5em; font-weight: 600; }
-.social { display: flex; gap: 22px; margin-top: 22px; font-size: 19px; }
+.hire { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: clamp(26px, 3vw, 40px); font-size: 19px; }
+.contact .fastwork { background: var(--ivory); color: var(--ink); }
+.contact .fastwork:hover { background: var(--peach); }
+.social { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 26px; font-size: 19px; }
 .social a { text-underline-offset: 0.2em; }
 .social a:hover { text-decoration-color: var(--peach); }
 

@@ -34,10 +34,14 @@ export function Contact() {
           {status === "manual" && "Address selected. Press Ctrl+C or Cmd+C."}
         </p>
       </div>
+      {site.openForWork && (
+        <div className={css.hire}>
+          <p>I&apos;m open for freelance UI work.</p>
+          <a href={site.fastwork} target="_blank" rel="noreferrer" className={`pill ${css.fastwork}`}>Hire me on Fastwork</a>
+        </div>
+      )}
       <p className={css.social}>
-        <a href={site.instagram} target="_blank" rel="noreferrer">Instagram</a>
-        <a href={site.threads} target="_blank" rel="noreferrer">Threads</a>
-        <span>{site.handle}</span>
+        {site.socials.map((s) => <a key={s.name} href={s.url} target="_blank" rel="noreferrer">{s.name}</a>)}
       </p>
       <button className={css.cat} data-mood={state.mood} onClick={() => send("poke")} aria-label="Poke the cat">
         <CukingFace mood={state.mood} />

@@ -64,7 +64,7 @@ Project disimpan sebagai kaset. Waktu project diganti, kasetnya masuk dari atas 
 3. **Karya:** satu project per layar, dengan judul, peran, tahun, dan gambar besar. Klik untuk membuka ceritanya.
 4. **About:** bio dan beberapa kartu miring yang bisa di-drag. Isinya: UI design, games, cats, dan Cuking Studio.
 5. **Cuking Studio:** bagian pendek berisi logo dan kalimat "Future game studio. Currently one person and a grumpy cat logo."
-6. **Kontak:** penutup gelap dengan email besar yang bisa disalin, Instagram, dan Threads. CUKING-01 muncul lagi dalam keadaan tidur.
+6. **Kontak:** penutup gelap dengan email besar yang bisa disalin, tombol Fastwork, Instagram, Behance, dan Medium. CUKING-01 muncul lagi dalam keadaan tidur.
 
 ### Halaman project
 
@@ -84,7 +84,7 @@ Urutannya: judul, peran dan kredit, ringkasan, gambar, lalu project berikutnya. 
 
 **Kontak:**
 - Email: adiyatmaneo@gmail.com
-- Instagram dan Threads: @nyuudesigns
+- Instagram: @nyuudesigns. Behance: nyoktod. Medium dan Fastwork: nyototod. Threads kosong, jadi tidak ditampilkan.
 
 **Project sementara [urutan usulan]:**
 
