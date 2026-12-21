@@ -8,8 +8,9 @@ test("every project has a page, unknown ones do not", async ({ page }) => {
   for (const [slug, title] of Object.entries(titles)) {
     expect((await page.goto(`/work/${slug}`))?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    const together = ["tonera", "moda", "financer"].includes(slug);
+    await expect(page.getByText(together ? /^Made with friends/ : "Solo project")).toBeVisible();
   }
-  await expect(page.getByText("Credits coming soon")).toBeVisible();
   await expect(page.getByRole("link", { name: /Next project/ })).toHaveAttribute("href", "/work/blockhub");
   expect((await page.goto("/work/nope"))?.status()).toBe(404);
 });

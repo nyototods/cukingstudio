@@ -7,6 +7,13 @@ export const site = {
     "I like games so much that I've decided to make my own, built entirely to my own taste. If only three people ever play them, hi to all three.",
     "One day this becomes Cuking Studio. For now, it's me and a cat who looks disappointed in everyone.",
   ],
+  writing: [
+    {
+      title: "Color Psychology in UI Design: Harnessing the Power of Color to Enhance User Experience",
+      // Friend link: opens the member-only story for everyone.
+      url: "https://medium.com/@nyototod/color-psychology-in-ui-design-harnessing-the-power-of-color-to-enhance-user-experience-fc57d9a90ec1?sk=6d58160315cbdabe662a5d35f76beb86",
+    },
+  ],
   email: "adiyatmaneo@gmail.com",
   /** Set to false when fully booked; the freelance line and button disappear. */
   openForWork: true,

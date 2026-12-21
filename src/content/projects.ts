@@ -19,8 +19,8 @@ export type Project = {
   /** null = not known yet. `npm run check:publish` lists what is missing. */
   year: string | null;
   role: string | null;
-  /** null = not known yet. [] = solo work. */
-  credits: Credit[] | null;
+  /** null = not known yet. [] = solo work. "friends" = made together, names to follow. */
+  credits: Credit[] | "friends" | null;
   images: ProjectImages;
 };
 
@@ -34,8 +34,8 @@ export const projects: Project[] = [
     color: "#7DDC4B",
     text: "#1C2A12",
     year: null,
-    role: null,
-    credits: null,
+    role: "UI design",
+    credits: [],
     images: blockhub,
   },
   {
@@ -47,8 +47,8 @@ export const projects: Project[] = [
     color: "#2355E3",
     text: "#FFFFFF",
     year: null,
-    role: null,
-    credits: null,
+    role: "UI design",
+    credits: [],
     images: lapakinstan,
   },
   {
@@ -60,7 +60,7 @@ export const projects: Project[] = [
     text: "#1E211F",
     year: null,
     role: null,
-    credits: null,
+    credits: "friends",
     images: tonera,
   },
   {
@@ -72,7 +72,7 @@ export const projects: Project[] = [
     text: "#FFF6EC",
     year: null,
     role: null,
-    credits: null,
+    credits: "friends",
     images: moda,
   },
   {
@@ -83,8 +83,8 @@ export const projects: Project[] = [
     color: "#5CE6B8",
     text: "#0B2A20",
     year: null,
-    role: null,
-    credits: null,
+    role: "UI design",
+    credits: [],
     images: sebyswap,
   },
   {
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     text: "#14213D",
     year: null,
     role: null,
-    credits: null,
+    credits: "friends",
     images: financer,
   },
 ];

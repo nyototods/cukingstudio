@@ -4,6 +4,7 @@ import { site } from "../../src/content/site";
 test("bio and social links", async ({ page }) => {
   await page.goto("/");
   for (const line of site.bio) await expect(page.getByText(line)).toBeAttached();
+  await expect(page.locator("#about").getByRole("link", { name: /^Color Psychology in UI Design/ })).toHaveAttribute("href", /fc57d9a90ec1\?sk=/);
   const contact = page.locator("#contact");
   await expect(contact.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/nyuudesigns");
   await expect(contact.getByRole("link", { name: "Behance" })).toHaveAttribute("href", "https://www.behance.net/nyoktod");

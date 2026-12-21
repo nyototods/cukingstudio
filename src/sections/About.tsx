@@ -47,6 +47,12 @@ export function About() {
       <div className={css.bio}>
         <h2>{site.bio[0]}</h2>
         {site.bio.slice(1).map((p) => <p key={p}>{p}</p>)}
+        <div className={css.writing}>
+          <h3>I write about design, too</h3>
+          <ul>
+            {site.writing.map((w) => <li key={w.url}><a href={w.url} target="_blank" rel="noreferrer">{w.title}</a></li>)}
+          </ul>
+        </div>
       </div>
       <ul ref={pile} className={css.pile}>
         {cards.map((c) => (

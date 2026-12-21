@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Credits({ project }: { project: Project }) {
   const { credits } = project;
   if (credits === null) return <p>Credits coming soon</p>;
+  if (credits === "friends") return <p>Made with friends. Names coming once they have websites to link.</p>;
   if (credits.length === 0) return <p>Solo project</p>;
   return (
     <ul>

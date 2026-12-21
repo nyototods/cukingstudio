@@ -13,7 +13,7 @@ npm run build && npm run e2e   # browser tests
 
 | I want to | Do this |
 |---|---|
-| Edit bio, email or socials | `src/content/site.ts` |
+| Edit bio, articles, email or socials | `src/content/site.ts` |
 | Hide the freelance button when fully booked | `openForWork: false` in `src/content/site.ts` |
 | Edit a project's text, year, role or credits | `src/content/projects.ts` |
 | Swap a design export | Replace the file in `projectWebApp/`, then `npm run images -- tonera` |
@@ -24,6 +24,6 @@ Raw exports (`projectWebApp/`, `projectPoster/`, `projectBook/`) are too big for
 
 ## Before publishing
 
-1. `credits: []` means solo work. `null` means unknown and shows "Credits coming soon".
+1. `credits: []` means solo work. `"friends"` shows "Made with friends"; replace it with names and links when they are ready. `null` means unknown and shows "Credits coming soon".
 2. `npm run check:publish` lists whatever is still missing.
 3. Set `NEXT_PUBLIC_SITE_URL` to the live address so link previews work.
