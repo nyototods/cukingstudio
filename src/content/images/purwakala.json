@@ -1,0 +1,31 @@
+{
+  "cover": {
+    "src": "/work/purwakala/cover.webp",
+    "width": 2400,
+    "height": 1536
+  },
+  "full": [
+    {
+      "src": "/work/purwakala/page-1.webp",
+      "width": 2400,
+      "height": 4000
+    },
+    {
+      "src": "/work/purwakala/page-2.webp",
+      "width": 2400,
+      "height": 237
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/work/purwakala/sketch-front.webp",
+      "width": 1156,
+      "height": 820
+    },
+    {
+      "src": "/work/purwakala/sketch-turnaround.webp",
+      "width": 790,
+      "height": 560
+    }
+  ]
+}

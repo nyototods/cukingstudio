@@ -22,7 +22,7 @@ test("shows the flat cat when WebGL is unavailable", async ({ page }) => {
   });
   await page.goto("/");
   await expect(page.getByTestId("cuking-fallback")).toBeVisible({ timeout: 15_000 });
-  await expect(page.getByRole("link", { name: "Open Blockhub" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Purwakala" })).toBeVisible();
 });
 
 test("the canvas fills the stage, so clicks land where the cat is", async ({ page }) => {
@@ -56,12 +56,12 @@ test("ears and tail change the project, the paw opens it", async ({ page, isMobi
   await find(850, 400, "pointer");
   await page.mouse.down();
   await page.mouse.up();
-  await expect(open).toHaveText("Open lapakinstan");
+  await expect(open).toHaveText("Open Blockhub");
 
   await find(648, 370, "pointer");
   await page.mouse.down();
   await page.mouse.up();
-  await expect(open).toHaveText("Open Blockhub");
+  await expect(open).toHaveText("Open Purwakala");
 
   // Crank the tail clockwise around its hub. It may still be finishing its flourish, so allow retries.
   await expect(async () => {
@@ -70,7 +70,7 @@ test("ears and tail change the project, the paw opens it", async ({ page, isMobi
     await page.mouse.down();
     for (const [x, y] of [[1080, 480], [1090, 530], [1070, 590], [1010, 620], [960, 620]]) await page.mouse.move(x, y, { steps: 4 });
     await page.mouse.up();
-    await expect(open).not.toHaveText("Open Blockhub", { timeout: 500 });
+    await expect(open).not.toHaveText("Open Purwakala", { timeout: 500 });
   }).toPass({ timeout: 20_000 });
   const name = (await open.innerText()).replace("Open ", "");
 

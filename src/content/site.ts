@@ -2,7 +2,7 @@ export const site = {
   /** Live address, like "https://name.netlify.app". Link previews need it. null = not published yet. */
   url: null as string | null,
   name: "Dan Neo Adiyatma",
-  tagline: "I design interfaces. Games are next.",
+  tagline: "I design interfaces. Now games, too.",
   bio: [
     "I'm Dan Neo Adiyatma. I design interfaces, and I'm slowly turning into a game developer.",
     "I'm also in my fourth semester of visual communication design, so some of this was graded.",

@@ -55,6 +55,11 @@ export default async function ProjectPage({ params }: Props) {
             <p className={css.kind}>{[project.kind, project.year].filter(Boolean).join(", ")}</p>
             {project.role && <p>{project.role}</p>}
             <Credits project={project} />
+            {project.play && (
+              <a className={css.play} href={project.play} target="_blank" rel="noreferrer">
+                Play it (in Indonesian)
+              </a>
+            )}
           </div>
           <p className={css.summary}>{project.summary}</p>
         </header>
@@ -62,9 +67,10 @@ export default async function ProjectPage({ params }: Props) {
           <LongPage images={full} alt={`Full ${project.title} design, top to bottom`} sizes="(max-width: 1300px) 96vw, 1240px" />
         </div>
         {gallery.length > 0 && (
-          <section className={css.gallery} aria-label="More screens" data-count={gallery.length}>
+          <section className={css.gallery} aria-label={project.sketches ? "Sketches" : "More screens"} data-count={gallery.length}>
+            {project.sketches && <p className={css.note}>{project.sketches.note}</p>}
             {gallery.map((g, i) => (
-              <div key={g.src} className={g.height > g.width ? css.tall : undefined}><Shot image={g} alt={`${project.title} screen ${i + 1} of ${gallery.length}`} sizes="(max-width: 800px) 94vw, 47vw" /></div>
+              <div key={g.src} className={g.height > g.width ? css.tall : undefined}><Shot image={g} alt={project.sketches?.alts[i] ?? `${project.title} screen ${i + 1} of ${gallery.length}`} sizes="(max-width: 800px) 94vw, 47vw" /></div>
             ))}
           </section>
         )}

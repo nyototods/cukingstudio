@@ -45,6 +45,14 @@ const lapak = (f, name) => ({ file: `lapakinstant/${f}.png`, name });
 
 /** `page` is stitched top to bottom and becomes the long scrollable design. */
 export const PROJECTS = {
+  purwakala: {
+    page: [{ file: "purwakala/board.png" }],
+    // Cropped to the paper: no screen, no timestamp.
+    gallery: [
+      { file: "purwakala/sketch-front.png", name: "sketch-front", crop: { left: 0, top: 425, width: 1156, height: 820 } },
+      { file: "purwakala/sketch-turnaround.png", name: "sketch-turnaround", crop: { left: 190, top: 670, width: 790, height: 560 } },
+    ],
+  },
   blockhub: { page: [{ file: "blockhub/desktop blockhub.png" }] },
   lapakinstan: {
     page: [{ file: "lapakinstant/web Lapakinstan home.png", crop: { left: 120, top: 0, width: 5760, height: 17556 } }],
@@ -118,7 +126,7 @@ async function buildProject(slug) {
   const crop = { ...area, height: Math.min(area.height, Math.round(area.width * 0.64)) };
   const [cover] = await processImage(web(first.file), out, "cover", { ...first, crop, maxWidth: 2400 });
   const shots = [];
-  for (const g of gallery) shots.push(...(await processImage(web(g.file), out, g.name, { maxWidth: 1800 })));
+  for (const g of gallery) shots.push(...(await processImage(web(g.file), out, g.name, { crop: g.crop, maxWidth: 1800 })));
   return { cover: toEntry(cover), full: full.map(toEntry), gallery: shots.map(toEntry) };
 }
 

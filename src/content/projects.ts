@@ -2,6 +2,7 @@ import blockhub from "./images/blockhub.json";
 import financer from "./images/financer.json";
 import lapakinstan from "./images/lapakinstan.json";
 import moda from "./images/moda.json";
+import purwakala from "./images/purwakala.json";
 import sebyswap from "./images/sebyswap.json";
 import tonera from "./images/tonera.json";
 
@@ -21,10 +22,36 @@ export type Project = {
   role: string | null;
   /** null = not known yet. [] = solo work. "friend" = Dan and one friend, both on UI, pages split; name to follow. */
   credits: Credit[] | "friend" | null;
+  /** Where to play it, for games. */
+  play?: string;
+  /** Set when the gallery shows sketches instead of screens. `alts` follows the gallery order. */
+  sketches?: { note: string; alts: string[] };
   images: ProjectImages;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "purwakala",
+    title: "Purwakala",
+    kind: "Visual novel, class assignment",
+    summary:
+      "Nara walks you through Museum Ranggawarsita in Semarang to meet ten wayang suket, puppets woven from grass. Each one talks, takes questions, then quizzes you.",
+    color: "#7A1B1E",
+    text: "#F8E6C2",
+    year: "2026",
+    role: "UI and character design",
+    // The wayang voices are by a friend. Credit them here once that version is live.
+    credits: [],
+    play: "https://purwakala.netlify.app/",
+    sketches: {
+      note: "Nara started as my pen sketches. ChatGPT turned them into the final character art.",
+      alts: [
+        "Pen sketch of Nara from the front, with messy hair, a compass on the chest strap and a shoulder bag",
+        "Pen sketch of Nara from the front, side and back",
+      ],
+    },
+    images: purwakala,
+  },
   {
     slug: "blockhub",
     title: "Blockhub",

@@ -1,18 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-const slugs = ["blockhub", "lapakinstan", "tonera", "moda", "sebyswap", "financer"];
+const slugs = ["purwakala", "blockhub", "lapakinstan", "tonera", "moda", "sebyswap", "financer"];
 
 test("introduces Dan and links every project", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Dan Neo Adiyatma");
-  await expect(page.getByText("I design interfaces. Games are next.").first()).toBeVisible();
+  await expect(page.getByText("I design interfaces. Now games, too.").first()).toBeVisible();
   for (const slug of slugs) await expect(page.locator(`#work-${slug} a[href="/work/${slug}/"]`).first()).toBeAttached();
 });
 
 test("console works from the keyboard", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Next project" }).press("Enter");
-  await expect(page.getByRole("link", { name: "Open lapakinstan" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Blockhub" })).toBeVisible();
   await page.getByRole("button", { name: "Previous project" }).press("Enter");
   await page.getByRole("button", { name: "Previous project" }).press("Enter");
   await page.getByRole("link", { name: "Open Financer" }).press("Enter");
@@ -30,7 +30,7 @@ test("scrolling through the hero lands on the first project", async ({ page }) =
   await page.getByTestId("hero-stage").waitFor();
   await page.evaluate(() => scrollTo(0, innerHeight * 2.1));
   await expect(page.getByTestId("hero-stage")).toBeHidden();
-  await expect(page.locator("#work-blockhub h2")).toBeInViewport();
+  await expect(page.locator("#work-purwakala h2")).toBeInViewport();
 });
 
 test("reduced motion removes the zoom", async ({ browser }) => {
@@ -39,7 +39,7 @@ test("reduced motion removes the zoom", async ({ browser }) => {
   const ratio = await page.locator("#top").evaluate((el) => el.clientHeight / innerHeight);
   expect(ratio).toBeLessThan(1.05);
   await page.evaluate(() => scrollTo(0, innerHeight));
-  await expect(page.locator("#work-blockhub h2")).toBeInViewport();
+  await expect(page.locator("#work-purwakala h2")).toBeInViewport();
 });
 
 test("posters open and close", async ({ page }) => {
