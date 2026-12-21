@@ -1,4 +1,6 @@
 export const site = {
+  /** Live address, like "https://name.netlify.app". Link previews need it. null = not published yet. */
+  url: null as string | null,
   name: "Dan Neo Adiyatma",
   tagline: "I design interfaces. Games are next.",
   bio: [

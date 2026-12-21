@@ -6,7 +6,7 @@ test("introduces Dan and links every project", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Dan Neo Adiyatma");
   await expect(page.getByText("I design interfaces. Games are next.").first()).toBeVisible();
-  for (const slug of slugs) await expect(page.locator(`#work-${slug} a[href="/work/${slug}"]`).first()).toBeAttached();
+  for (const slug of slugs) await expect(page.locator(`#work-${slug} a[href="/work/${slug}/"]`).first()).toBeAttached();
 });
 
 test("console works from the keyboard", async ({ page }) => {
@@ -16,7 +16,7 @@ test("console works from the keyboard", async ({ page }) => {
   await page.getByRole("button", { name: "Previous project" }).press("Enter");
   await page.getByRole("button", { name: "Previous project" }).press("Enter");
   await page.getByRole("link", { name: "Open Financer" }).press("Enter");
-  await expect(page).toHaveURL(/\/work\/financer$/);
+  await expect(page).toHaveURL(/\/work\/financer\/$/);
 });
 
 test("no sideways scroll", async ({ page }) => {

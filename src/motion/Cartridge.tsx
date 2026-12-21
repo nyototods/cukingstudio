@@ -7,6 +7,7 @@ import css from "./Cartridge.module.css";
 
 export type Slot = { href: string; title: string; color: string; text: string };
 type Load = Slot & { phase: "in" | "out" };
+const bare = (path: string) => path.replace(/\/$/, "");
 
 const INSERT_MS = 450;
 const EJECT_MS = 520;
@@ -34,7 +35,7 @@ export function CartridgeProvider({ children }: { children: ReactNode }) {
   );
 
   // Arrived (or the visitor went elsewhere): lift the cartridge away.
-  if (load?.phase === "in" && pathname === load.href) setLoad({ ...load, phase: "out" });
+  if (load?.phase === "in" && bare(pathname) === bare(load.href)) setLoad({ ...load, phase: "out" });
 
   useEffect(() => {
     if (!load) return;

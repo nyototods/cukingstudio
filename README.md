@@ -26,4 +26,8 @@ Raw exports (`projectWebApp/`, `projectPoster/`, `projectBook/`) are too big for
 
 1. `credits: []` means solo work. `"friend"` shows "Made with a friend"; replace it with their name and link when ready. `null` means unknown and shows "Credits coming soon".
 2. `npm run check:publish` lists whatever is still missing.
-3. Set `NEXT_PUBLIC_SITE_URL` to the live address so link previews work.
+3. Set `url` in `src/content/site.ts` to the live address so link previews work.
+
+## Publishing on Netlify
+
+Push to GitHub and import the repo in Netlify. `netlify.toml` already holds the build settings, and every push after that publishes itself.

@@ -9,8 +9,8 @@ const sans = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], axes: ["wdth
 const pixel = Jersey_10({ weight: "400", subsets: ["latin", "latin-ext"], variable: "--font-pixel" });
 
 export const metadata: Metadata = {
-  // Set this to the real address when the site goes live, so link previews work.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  // Set url in site.ts when the site goes live, so link previews work.
+  metadataBase: new URL(site.url ?? "http://localhost:3000"),
   title: { default: site.name, template: `%s by ${site.name}` },
   description: site.tagline,
   openGraph: { title: site.name, description: site.tagline, type: "website" },
