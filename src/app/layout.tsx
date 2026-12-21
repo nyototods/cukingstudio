@@ -18,8 +18,9 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#F8F4E9" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Browser extensions add attributes to <html> before React loads; ignore those.
   return (
-    <html lang="en" className={`${sans.variable} ${pixel.variable}`}>
+    <html lang="en" className={`${sans.variable} ${pixel.variable}`} suppressHydrationWarning>
       <body>
         <SmoothScroll />
         <CartridgeProvider>{children}</CartridgeProvider>
