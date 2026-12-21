@@ -24,6 +24,6 @@ Raw exports (`projectWebApp/`, `projectPoster/`, `projectBook/`) are too big for
 
 ## Before publishing
 
-1. `credits: []` means solo work. `"friends"` shows "Made with friends"; replace it with names and links when they are ready. `null` means unknown and shows "Credits coming soon".
+1. `credits: []` means solo work. `"friend"` shows "Made with a friend"; replace it with their name and link when ready. `null` means unknown and shows "Credits coming soon".
 2. `npm run check:publish` lists whatever is still missing.
 3. Set `NEXT_PUBLIC_SITE_URL` to the live address so link previews work.

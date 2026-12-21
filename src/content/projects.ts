@@ -19,8 +19,8 @@ export type Project = {
   /** null = not known yet. `npm run check:publish` lists what is missing. */
   year: string | null;
   role: string | null;
-  /** null = not known yet. [] = solo work. "friends" = made together, names to follow. */
-  credits: Credit[] | "friends" | null;
+  /** null = not known yet. [] = solo work. "friend" = Dan and one friend, both on UI, pages split; name to follow. */
+  credits: Credit[] | "friend" | null;
   images: ProjectImages;
 };
 
@@ -59,8 +59,8 @@ export const projects: Project[] = [
     color: "#D8FF00",
     text: "#1E211F",
     year: null,
-    role: null,
-    credits: "friends",
+    role: "UI design",
+    credits: "friend",
     images: tonera,
   },
   {
@@ -71,8 +71,8 @@ export const projects: Project[] = [
     color: "#D9582F",
     text: "#FFF6EC",
     year: null,
-    role: null,
-    credits: "friends",
+    role: "UI design",
+    credits: "friend",
     images: moda,
   },
   {
@@ -95,8 +95,8 @@ export const projects: Project[] = [
     color: "#8DB4FF",
     text: "#14213D",
     year: null,
-    role: null,
-    credits: "friends",
+    role: "UI design",
+    credits: "friend",
     images: financer,
   },
 ];
