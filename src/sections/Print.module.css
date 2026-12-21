@@ -1,0 +1,33 @@
+.print { position: relative; z-index: 3; background: var(--ivory); padding-top: clamp(90px, 13vw, 190px); overflow: clip; }
+.head { padding: 0 var(--pad); display: flex; justify-content: space-between; align-items: end; gap: 24px 60px; flex-wrap: wrap; margin-bottom: clamp(40px, 6vw, 90px); }
+.head h2 { font-size: clamp(52px, 9vw, 140px); }
+.head p { max-width: 21em; font-size: 19px; }
+
+.line { list-style: none; padding: 0 var(--pad); display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2.2vw, 36px); position: relative; align-items: start; }
+/* The clothesline */
+.line::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 60px; border-bottom: 3px solid var(--ink); border-radius: 0 0 50% 50% / 0 0 100% 100%; }
+.line li { --swing: 0deg; --drop: 14px; padding-top: var(--drop); rotate: var(--swing); transform-origin: 50% var(--drop); will-change: rotate; }
+.line li:nth-child(1), .line li:nth-child(5) { --drop: 33px; }
+.line li:nth-child(2), .line li:nth-child(4) { --drop: 51px; }
+.line li:nth-child(3) { --drop: 56px; }
+.poster { display: block; width: 100%; position: relative; transition: scale 0.5s var(--ease); }
+.poster:hover { scale: 1.03; }
+.poster img { box-shadow: 0 18px 34px -14px rgb(66 49 47 / 0.4); }
+/* Clothespin */
+.poster::before { content: ""; position: absolute; z-index: 1; left: calc(50% - 8px); top: -16px; width: 16px; height: 40px; border-radius: 4px; background: linear-gradient(90deg, var(--peach) 46%, var(--ink) 46% 54%, var(--peach) 54%); }
+.caption { margin-top: 14px; font-size: 16px; line-height: 1.35; }
+.caption strong { display: block; }
+
+.dialog { border: 0; padding: 0; margin: auto; background: none; max-width: 94vw; max-height: 96dvh; color: var(--ink); }
+.dialog::backdrop { background: rgb(66 49 47 / 0.88); }
+.dialog[open] { display: grid; justify-items: center; gap: 14px; animation: pop 0.45s var(--ease); }
+.big { max-height: calc(96dvh - 70px); width: auto !important; max-width: 94vw; }
+.dialog :global(.pill) { background: var(--peach); color: var(--ink); }
+@keyframes pop { from { transform: scale(0.9) rotate(-2deg); opacity: 0; } }
+
+@media (max-width: 800px) {
+  .line { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 30px; }
+  .line::before { display: none; }
+  .line li { flex: 0 0 62vw; scroll-snap-align: center; --drop: 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .dialog[open] { animation: none; } }

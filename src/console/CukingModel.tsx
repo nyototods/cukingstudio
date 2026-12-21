@@ -34,11 +34,17 @@ const BEANS: [number, number, number][] = [
 ];
 
 const setCursor = (value: string) => () => void (document.body.style.cursor = value);
-const hover = (value = "pointer") => ({ onPointerOver: setCursor(value), onPointerOut: setCursor("") });
+const hover = (value = "pointer") => ({
+  onPointerOver(e: ThreeEvent<PointerEvent>) {
+    e.stopPropagation(); // the part in front wins over the body behind it
+    setCursor(value)();
+  },
+  onPointerOut: setCursor(""),
+});
 
 export function CukingModel({ state, send, cartridges, progress, onOpen, still }: ModelProps) {
   const { camera, gl } = useThree();
-  const geometry = useMemo(buildGeometry, []);
+  const geometry = useMemo(() => buildGeometry(), []);
   const pixelFont = useMemo(
     () => getComputedStyle(document.documentElement).getPropertyValue("--font-pixel") || "monospace",
     [],
@@ -112,8 +118,9 @@ export function CukingModel({ state, send, cartridges, progress, onOpen, still }
   const cartSticker = useRef<THREE.MeshBasicMaterial>(null!);
   const glass = useRef<THREE.MeshPhysicalMaterial>(null!);
   const pad = useRef<THREE.Group>(null!);
-  const ears = [useRef<THREE.Mesh>(null!), useRef<THREE.Mesh>(null!)];
-  const whiskers = [useRef<THREE.Group>(null!), useRef<THREE.Group>(null!)];
+  const earLeft = useRef<THREE.Mesh>(null!);
+  const earRight = useRef<THREE.Mesh>(null!);
+  const whiskers = useRef<THREE.Group>(null!);
   const shadow = useRef<THREE.Mesh>(null!);
 
   // Everything that changes per frame lives here, outside React state.
@@ -134,6 +141,7 @@ export function CukingModel({ state, send, cartridges, progress, onOpen, still }
     lastDraw: -1,
     lastKey: "",
     time: 0,
+    pop: 0,
   });
 
   useEffect(() => {
@@ -251,7 +259,11 @@ export function CukingModel({ state, send, cartridges, progress, onOpen, still }
     root.current.position.y = breathe * 0.07 * calm;
     l.squash = damp(l.squash, 0, 9, dt);
     const s = Math.sin(l.squash * Math.PI) * 0.045;
-    root.current.scale.set(1 + s, 1 - s, 1 + s);
+    // First appearance: drops in with an overshoot.
+    l.pop = still ? 1 : Math.min(1, l.pop + dt / 0.95);
+    const k = l.pop - 1;
+    const pop = 0.55 + 0.45 * (1 + 3.4 * k ** 3 + 2.4 * k ** 2);
+    root.current.scale.set((1 + s) * pop, (1 - s) * pop, (1 + s) * pop);
 
     // Tail: idle wag, one flourish per project change, or driven by the hand.
     if (!l.cranking) l.crank = damp(l.crank, 0, 6, dt);
@@ -261,15 +273,15 @@ export function CukingModel({ state, send, cartridges, progress, onOpen, still }
 
     // Whiskers lag behind the turn of the head.
     l.sway = damp(l.sway, THREE.MathUtils.clamp(spin * 0.12, -0.5, 0.5), 7, dt);
-    whiskers.forEach((w, i) => {
-      w.current.rotation.y = l.sway;
-      w.current.rotation.z = (i ? 0.28 : 0.02) + (still ? 0 : Math.sin(l.time * 2.3 + i) * 0.035) + (annoyed ? (i ? 0.2 : -0.2) : 0);
+    whiskers.current.children.forEach((w, i) => {
+      w.rotation.y = l.sway;
+      w.rotation.z = (i ? 0.28 : 0.02) + (still ? 0 : Math.sin(l.time * 2.3 + i) * 0.035) + (annoyed ? (i ? 0.2 : -0.2) : 0);
     });
 
     // Buttons
     for (const k of ["left", "right", "pad"] as const) l.press[k] = damp(l.press[k], 0, 10, dt);
-    ears[0].current.position.z = FACE_Z + 0.03 - Math.sin(l.press.left * Math.PI) * 0.09;
-    ears[1].current.position.z = FACE_Z + 0.03 - Math.sin(l.press.right * Math.PI) * 0.09;
+    earLeft.current.position.z = FACE_Z + 0.03 - Math.sin(l.press.left * Math.PI) * 0.09;
+    earRight.current.position.z = FACE_Z + 0.03 - Math.sin(l.press.right * Math.PI) * 0.09;
     pad.current.position.z = FACE_Z + 0.08 - Math.sin(l.press.pad * Math.PI) * 0.1;
 
     // Cartridge swap: up and out, change, slam in.
@@ -289,12 +301,12 @@ export function CukingModel({ state, send, cartridges, progress, onOpen, still }
     // Camera: from the whole toy to nothing but its screen.
     const cam = camera as THREE.PerspectiveCamera;
     const spread = 2 * Math.tan((cam.fov * Math.PI) / 360);
-    const far = Math.max(4.9 / (spread * 0.5), 6.9 / (spread * cam.aspect * 0.86));
+    const far = Math.max(4.9 / (spread * 0.455), 6.9 / (spread * cam.aspect * 0.97));
     const near = fillDistance(SCREEN_SIZE.w, SCREEN_SIZE.h, cam.fov, cam.aspect) * 0.9;
     const t = smooth(0, 1, p);
     const d = far * (near / far) ** t;
     const drift = (far - d) / (far - near);
-    cam.position.set(lerp(0.12, SCREEN_CENTER.x, drift), lerp(0.05, SCREEN_CENTER.y, drift), SCREEN_Z + d);
+    cam.position.set(lerp(cam.aspect > 1 ? -0.55 : 0.25, SCREEN_CENTER.x, drift), lerp(cam.aspect > 1 ? 0.12 : 0, SCREEN_CENTER.y, drift), SCREEN_Z + d);
     glass.current.opacity = 0.16 * (1 - smooth(0.4, 0.85, p));
     (shadow.current.material as THREE.MeshBasicMaterial).opacity = 0.3 * calm;
 
@@ -353,10 +365,10 @@ export function CukingModel({ state, send, cartridges, progress, onOpen, still }
         </mesh>
 
         {/* Ears are L and R */}
-        <mesh ref={ears[0]} geometry={geometry.earLeft} castShadow onClick={press("left", () => send("prev"))} {...hover()}>
+        <mesh ref={earLeft} geometry={geometry.earLeft} castShadow onClick={press("left", () => send("prev"))} {...hover()}>
           <Plastic color={PEACH} roughness={0.35} />
         </mesh>
-        <mesh ref={ears[1]} geometry={geometry.earRight} castShadow onClick={press("right", () => send("next"))} {...hover()}>
+        <mesh ref={earRight} geometry={geometry.earRight} castShadow onClick={press("right", () => send("next"))} {...hover()}>
           <Plastic color={PEACH} roughness={0.35} />
         </mesh>
 
@@ -392,14 +404,16 @@ export function CukingModel({ state, send, cartridges, progress, onOpen, still }
         </group>
 
         {/* Whisker antennas */}
-        {[{ y: 370, len: 0.62 }, { y: 405, len: 0.55 }].map(({ y, len }, i) => (
-          <group key={y} ref={whiskers[i]} position={[at(50, y).x, at(50, y).y, 0]}>
+        <group ref={whiskers}>
+        {[{ y: 370, len: 0.62 }, { y: 405, len: 0.55 }].map(({ y, len }) => (
+          <group key={y} position={[at(50, y).x, at(50, y).y, 0]}>
             <mesh position-x={-len / 2} rotation-z={Math.PI / 2} castShadow>
               <capsuleGeometry args={[0.085, len, 8, 18]} />
               <Plastic color={INK} roughness={0.42} />
             </mesh>
           </group>
         ))}
+        </group>
 
         {/* Cartridge */}
         <group ref={cart} position={[SLOT.x - 0.05, SLOT.y, 0]}>

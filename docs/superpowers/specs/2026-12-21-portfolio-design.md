@@ -1,7 +1,7 @@
 # Desain: Portfolio Dan Neo Adiyatma
 
 Tanggal: 21 Desember 2026
-Status: menunggu persetujuan Dan
+Status: disetujui dan dibuat
 
 Tanda **[usulan]** berarti keputusan itu dari Claude dan masih bisa diganti.
 
@@ -151,3 +151,11 @@ Data project disimpan terpisah dari tampilan, jadi mengganti gambar atau menamba
 | Logo Cuking dalam SVG | Bentuk CUKING-01 | Digambar ulang dari PNG yang dikirim di chat |
 | Tahun dan cerita singkat tiap project | Halaman project | Hanya memakai keterangan yang terlihat di gambar |
 | Export baru dari Figma | Gambar project | Memakai file di `projectDesign` |
+
+## 9. Perubahan setelah data lengkap masuk
+
+- **Project utama:** Blockhub, lapakinstan, Tonera, MØDA, SebySwap, Financer. Blockhub di depan karena paling dekat dengan arah game dev.
+- **Dilewati:** Mamma Mia (tata letaknya kembar dengan Financer), Startive (hanya ada potongan halaman), PT Fokus Solusi Infotama (masih berisi lorem ipsum), dan tiga poster WHO.
+- **Tambahan:** lima poster yang digantung di jemuran, dan buku foto *Sisi Tenang Pesisir* yang bisa dibalik.
+- **Zoom hero** memakai CSS sticky, bukan pin GSAP, supaya posisi scroll tetap benar saat menekan Back. GSAP dipakai untuk kartu yang bisa di-drag.
+- **Teks serif** tidak jadi dipakai. Satu keluarga huruf sans ditambah huruf pixel di layar konsol sudah cukup.

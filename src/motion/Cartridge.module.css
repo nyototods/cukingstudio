@@ -1,0 +1,31 @@
+.cover { position: fixed; inset: 0; z-index: 100; pointer-events: auto; overflow: clip; }
+.cart {
+  position: absolute;
+  inset: -12vh 0 -6vh;
+  display: grid;
+  place-items: center;
+  font-size: clamp(64px, 15vw, 240px);
+  letter-spacing: -0.045em;
+  line-height: 1;
+  /* Contacts along the bottom edge, like a real cartridge. */
+  --tooth: calc(100vw / 24);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5vh) no-repeat,
+    repeating-linear-gradient(90deg, #000 0 calc(var(--tooth) * 0.62), transparent 0 var(--tooth)) bottom / 100% 5.2vh no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 5vh) no-repeat,
+    repeating-linear-gradient(90deg, #000 0 calc(var(--tooth) * 0.62), transparent 0 var(--tooth)) bottom / 100% 5.2vh no-repeat;
+}
+.cart strong { font-weight: 800; }
+.grip {
+  position: absolute;
+  top: 16vh;
+  width: min(46vw, 520px);
+  height: 64px;
+  opacity: 0.18;
+  background: repeating-linear-gradient(currentColor 0 8px, transparent 8px 18px);
+  border-radius: 4px;
+}
+.cover[data-phase="in"] .cart { animation: insert 0.45s cubic-bezier(0.6, 0, 0.2, 1) both; }
+.cover[data-phase="out"] { pointer-events: none; }
+.cover[data-phase="out"] .cart { animation: eject 0.52s 0.05s cubic-bezier(0.7, 0, 0.3, 1) both; }
+@keyframes insert { from { transform: translateY(-112%); } 80% { transform: translateY(1.5%); } }
+@keyframes eject { to { transform: translateY(-112%); } }

@@ -1,0 +1,28 @@
+.nav {
+  position: fixed;
+  z-index: 50;
+  inset: 14px var(--pad) auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.nav > * { pointer-events: auto; }
+.logo, .links { background: var(--ivory); border-radius: 999px; height: 52px; display: flex; align-items: center; }
+.logo { padding: 0 14px; transition: transform 0.4s var(--ease); }
+.logo:hover { transform: rotate(-8deg) scale(1.06); }
+.links { padding: 0 6px; }
+.links a {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+.links a:hover { background: var(--peach); }
+@media (max-width: 600px) {
+  .links a { padding: 0 10px; font-size: 15px; }
+}

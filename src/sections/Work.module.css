@@ -1,0 +1,55 @@
+/* Pulled up under the hero: the first panel is already in place when the zoom ends. */
+.work { position: relative; z-index: 1; margin-top: -150svh; }
+.track { position: relative; height: 270svh; margin-top: -100svh; }
+.anchor { position: absolute; top: 52svh; }
+.anchor + .track { height: 300svh; margin-top: 0; }
+.track:last-child { height: 200svh; }
+.stage {
+  --covered: 0;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+  gap: var(--pad);
+  padding: 82px var(--pad) var(--pad);
+  border-radius: 32px 32px 0 0;
+  transform: scale(calc(1 - var(--covered) * 0.06));
+  filter: brightness(calc(1 - var(--covered) * 0.35));
+}
+.anchor + .track .stage { border-radius: 0; }
+.info { display: flex; flex-direction: column; justify-content: space-between; min-width: 0; container-type: inline-size; }
+.info h2 { font-size: min(var(--fit), 190px); padding-bottom: 0.1em; margin-top: 0.1em; }
+.kind { font-weight: 700; font-size: 20px; margin-bottom: 8px; }
+.summary { max-width: 30em; font-size: clamp(16px, 1.25vw, 19px); margin-bottom: 22px; }
+.open {
+  display: inline-grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 2.5px solid currentColor;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.4s var(--ease);
+}
+.open:hover { transform: translateX(8px); }
+.frame { display: block; min-height: 0; }
+.window { display: block; height: 100%; overflow: clip; border-radius: 20px; transition: scale 0.6s var(--ease); }
+.frame:hover .window { scale: 1.012; }
+
+@media (max-width: 800px) {
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); gap: 18px; }
+  .info { gap: 10px; }
+  .info h2 { font-size: min(var(--fit), 74px); }
+  .kind { font-size: 17px; margin-bottom: 4px; }
+  .summary { font-size: 15.5px; line-height: 1.4; margin-bottom: 14px; }
+  .open { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work { margin-top: 0; }
+  .track, .anchor + .track, .track:last-child { height: 100svh; margin-top: 0; }
+  .stage { position: static; }
+  .anchor { top: 0; }
+}

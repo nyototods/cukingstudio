@@ -1,0 +1,24 @@
+.contact { position: relative; z-index: 3; background: var(--ink); color: var(--ivory); padding: clamp(80px, 10vw, 150px) var(--pad) 0; min-height: 100svh; display: flex; flex-direction: column; overflow: clip; }
+.contact h2 { font-size: clamp(46px, 8vw, 132px); max-width: 9.5em; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: clamp(36px, 5vw, 70px); }
+.email { font-size: clamp(23px, 3.3vw, 50px); font-weight: 600; letter-spacing: -0.02em; text-decoration-thickness: 3px; text-underline-offset: 0.18em; }
+.email:hover { text-decoration-color: var(--peach); }
+.contact .copy { background: var(--peach); color: var(--ink); }
+.contact .copy:hover { background: var(--ivory); }
+.status { min-height: 1.5em; font-weight: 600; }
+.social { display: flex; gap: 22px; margin-top: 22px; font-size: 19px; }
+.social a { text-underline-offset: 0.2em; }
+.social a:hover { text-decoration-color: var(--peach); }
+
+.cat { position: absolute; right: var(--pad); bottom: 0; width: clamp(250px, 38vw, 580px); transform: translateY(14%) rotate(-3deg); transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); border-radius: 40px; }
+.cat svg { width: 100%; height: auto; }
+/* An ink cat on an ink floor needs an edge. */
+.cat svg { filter: drop-shadow(0 0 0 var(--ivory)) drop-shadow(3px 0 0 var(--ivory)) drop-shadow(-3px 0 0 var(--ivory)) drop-shadow(0 -3px 0 var(--ivory)); }
+.cat[data-mood="grumpy"], .cat[data-mood="annoyed"] { transform: translateY(8%); }
+.cat[data-mood="happy"] { transform: translateY(2%) rotate(2deg); }
+.cat[data-mood="annoyed"] { animation: shake 0.12s 6 alternate; }
+.cat[data-mood="asleep"] svg { animation: snooze 3.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@media (max-width: 800px) { .contact { padding-bottom: 66vw; } .cat { width: 68vw; } }
+@keyframes snooze { 50% { transform: scaleY(1.025) translateY(-1%); } }
+@keyframes shake { from { rotate: -2deg; } to { rotate: 2deg; } }
+@media (prefers-reduced-motion: reduce) { .cat, .cat svg { transition: none; animation: none !important; } }

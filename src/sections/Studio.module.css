@@ -1,0 +1,5 @@
+.studio { position: relative; z-index: 3; background: var(--peach); padding: clamp(60px, 8vw, 120px) var(--pad); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px clamp(24px, 4vw, 64px); }
+.studio img { width: clamp(150px, 17vw, 260px); height: auto; }
+.studio h2 { font-size: clamp(48px, 8.4vw, 136px); }
+.studio p { max-width: 13em; font-size: 21px; line-height: 1.25; font-weight: 500; }
+@media (max-width: 1000px) { .studio { grid-template-columns: 1fr; } .studio p { max-width: 20em; } }

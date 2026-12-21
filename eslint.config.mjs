@@ -5,6 +5,8 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  // The 3D scene is mutated once per frame on purpose; React never re-renders it.
+  { files: ["src/console/CukingModel.tsx", "src/console/ConsoleCanvas.tsx"], rules: { "react-hooks/immutability": "off" } },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

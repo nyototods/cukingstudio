@@ -1,0 +1,20 @@
+.about { position: relative; z-index: 3; background: var(--ivory); padding: clamp(90px, 13vw, 200px) var(--pad); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px var(--pad); align-items: center; overflow: clip; }
+.bio h2 { font-size: clamp(38px, 5vw, 80px); line-height: 1; margin-bottom: 0.7em; }
+.bio p { font-size: clamp(19px, 1.6vw, 25px); line-height: 1.4; max-width: 27em; }
+.bio p + p { margin-top: 1em; }
+
+.pile { list-style: none; padding: 0; position: relative; height: min(640px, 82svh); }
+.card { position: absolute; width: min(250px, 47%); aspect-ratio: 1 / 1.08; background: #fff; border-radius: 22px; padding: 38px 12px 12px; box-shadow: 0 22px 40px -18px rgb(66 49 47 / 0.45); touch-action: none; }
+/* Pin */
+.card::before { content: ""; position: absolute; left: calc(50% - 9px); top: 10px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #7c625d, var(--ink) 62%); }
+.card > div { height: 100%; border-radius: 14px; background: var(--sand); padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.card h3 { font-size: clamp(22px, 2vw, 30px); }
+.card p { font-size: 16px; line-height: 1.3; }
+.card:nth-child(1) { left: 6%; top: 4%; rotate: -8deg; }
+.card:nth-child(2) { right: 2%; top: 9%; rotate: 6deg; }
+.card:nth-child(2) > div { background: var(--peach); }
+.card:nth-child(3) { left: 1%; bottom: 6%; rotate: 5deg; }
+.card:nth-child(4) { right: 7%; bottom: 2%; rotate: -5deg; }
+.card:nth-child(4) > div { background: var(--ink); color: var(--ivory); }
+
+@media (max-width: 800px) { .about { grid-template-columns: 1fr; } .pile { height: max(470px, 78vw); } .card > div { padding: 12px; } .card p { font-size: 15px; } }
