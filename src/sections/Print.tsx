@@ -1,6 +1,6 @@
 "use client";
 import { useRef, useState } from "react";
-import { posterList } from "@/content/print";
+import { posterList, postersIntro } from "@/content/print";
 import { useFrameLoop, useReducedMotion } from "@/motion/scroll";
 import { Book } from "./Book";
 import { Shot } from "./LongPage";
@@ -47,7 +47,7 @@ function Posters() {
     <>
       <div className={css.head}>
         <h2>Off-screen, too</h2>
-        <p>Posters with paste, grids, pills and one haunted street in Semarang.</p>
+        <p>{postersIntro}</p>
       </div>
       <ul ref={line} className={css.line} data-lenis-prevent-touch>
         {posterList.map((p, i) => (

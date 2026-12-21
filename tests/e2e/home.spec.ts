@@ -56,3 +56,8 @@ test("the photo book turns pages", async ({ page }) => {
   await page.getByRole("button", { name: "Next page" }).click();
   await expect(page.getByText("Pages 1 and 2 of 21")).toBeAttached();
 });
+
+test("print work is labelled as class assignments", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#print").getByText(/class assignment/i)).toHaveCount(2);
+});

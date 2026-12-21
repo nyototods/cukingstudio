@@ -9,11 +9,13 @@ const info = [
   { title: "Ranggawarsita Museum", note: "Infographic", alt: "Torn-paper infographic about why young people skip the Ranggawarsita museum" },
 ];
 
+export const postersIntro = "All class assignments, no real clients. Paste, grids, pills and one haunted street in Semarang.";
+
 export const posterList = posters.map((image, i) => ({ image, ...info[i] }));
 
 export const photoBook = {
   title: "Sisi Tenang Pesisir",
-  meta: "Photo book, 2026",
+  meta: "Photo book, class assignment, 2026",
   text: "The Quiet Side of the Coast. Mornings with the fishermen of Tambaklorok, Semarang. I took the photos, wrote the words and laid out every page.",
   pages: book,
 };
