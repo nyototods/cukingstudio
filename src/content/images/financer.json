@@ -1,0 +1,25 @@
+{
+  "cover": {
+    "src": "/work/financer/cover.webp",
+    "width": 2400,
+    "height": 1536
+  },
+  "full": [
+    {
+      "src": "/work/financer/page-1.webp",
+      "width": 2400,
+      "height": 4000
+    },
+    {
+      "src": "/work/financer/page-2.webp",
+      "width": 2400,
+      "height": 4000
+    },
+    {
+      "src": "/work/financer/page-3.webp",
+      "width": 2400,
+      "height": 1748
+    }
+  ],
+  "gallery": []
+}

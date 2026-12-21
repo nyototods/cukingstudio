@@ -1,0 +1,91 @@
+{
+  "cover": {
+    "src": "/work/lapakinstan/cover.webp",
+    "width": 2400,
+    "height": 1536
+  },
+  "full": [
+    {
+      "src": "/work/lapakinstan/page-1.webp",
+      "width": 2400,
+      "height": 4000
+    },
+    {
+      "src": "/work/lapakinstan/page-2.webp",
+      "width": 2400,
+      "height": 3315
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/work/lapakinstan/wizard-1.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/wizard-2.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/wizard-3.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/wizard-4.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/wizard-5.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/generating.webp",
+      "width": 1800,
+      "height": 2605
+    },
+    {
+      "src": "/work/lapakinstan/payment.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/success.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/dashboard.webp",
+      "width": 1800,
+      "height": 1249
+    },
+    {
+      "src": "/work/lapakinstan/products.webp",
+      "width": 1800,
+      "height": 1466
+    },
+    {
+      "src": "/work/lapakinstan/cash.webp",
+      "width": 1800,
+      "height": 1249
+    },
+    {
+      "src": "/work/lapakinstan/brand-kit.webp",
+      "width": 1800,
+      "height": 1328
+    },
+    {
+      "src": "/work/lapakinstan/login.webp",
+      "width": 1800,
+      "height": 1280
+    },
+    {
+      "src": "/work/lapakinstan/404.webp",
+      "width": 1800,
+      "height": 1280
+    }
+  ]
+}

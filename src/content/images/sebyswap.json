@@ -1,0 +1,21 @@
+{
+  "cover": {
+    "src": "/work/sebyswap/cover.webp",
+    "width": 2400,
+    "height": 1536
+  },
+  "full": [
+    {
+      "src": "/work/sebyswap/page.webp",
+      "width": 2400,
+      "height": 2842
+    }
+  ],
+  "gallery": [
+    {
+      "src": "/work/sebyswap/swap.webp",
+      "width": 1800,
+      "height": 1280
+    }
+  ]
+}

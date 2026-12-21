@@ -1,0 +1,25 @@
+{
+  "cover": {
+    "src": "/work/tonera/cover.webp",
+    "width": 2400,
+    "height": 1536
+  },
+  "full": [
+    {
+      "src": "/work/tonera/page-1.webp",
+      "width": 2400,
+      "height": 4000
+    },
+    {
+      "src": "/work/tonera/page-2.webp",
+      "width": 2400,
+      "height": 4000
+    },
+    {
+      "src": "/work/tonera/page-3.webp",
+      "width": 2400,
+      "height": 3946
+    }
+  ],
+  "gallery": []
+}

@@ -1,0 +1,25 @@
+{
+  "cover": {
+    "src": "/work/moda/cover.webp",
+    "width": 2400,
+    "height": 1536
+  },
+  "full": [
+    {
+      "src": "/work/moda/page-1.webp",
+      "width": 2400,
+      "height": 1583
+    },
+    {
+      "src": "/work/moda/page-2.webp",
+      "width": 2400,
+      "height": 1394
+    },
+    {
+      "src": "/work/moda/page-3.webp",
+      "width": 2400,
+      "height": 1920
+    }
+  ],
+  "gallery": []
+}
