@@ -18,7 +18,7 @@ test("every project has a page, unknown ones do not", async ({ page }) => {
 test("the game says it is a class assignment, how the art was made, and can be played", async ({ page }) => {
   await page.goto("/work/purwakala");
   await expect(page.getByText(/class assignment, 2026/)).toBeVisible();
-  await expect(page.getByText(/my pen sketches\. ChatGPT/)).toBeVisible();
+  await expect(page.getByText(/my pen sketches\. ChatGPT .* menu background/)).toBeVisible();
   await expect(page.getByRole("link", { name: /Play it/ })).toHaveAttribute("href", "https://purwakala.netlify.app/");
 });
 

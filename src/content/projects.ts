@@ -40,11 +40,11 @@ export const projects: Project[] = [
     text: "#F8E6C2",
     year: "2026",
     role: "UI and character design",
-    // The wayang voices are by a friend. Credit them here once that version is live.
+    // A friend is generating the wayang voices with AI. Mention both once that version is live.
     credits: [],
     play: "https://purwakala.netlify.app/",
     sketches: {
-      note: "Nara started as my pen sketches. ChatGPT turned them into the final character art.",
+      note: "Nara started as my pen sketches. ChatGPT turned them into the final character art and made the menu background.",
       alts: [
         "Pen sketch of Nara from the front, with messy hair, a compass on the chest strap and a shoulder bag",
         "Pen sketch of Nara from the front, side and back",
